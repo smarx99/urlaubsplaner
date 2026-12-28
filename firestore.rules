@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Nur diese zwei E-Mail-Adressen dürfen lesen und schreiben (kleingeschrieben eintragen).
+    match /{dokument=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email in ['steffi@example.com', 'david@example.com'];
+    }
+  }
+}

@@ -1,0 +1,119 @@
+@font-face{font-family:Inter;src:url(schrift/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(schrift/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--bg:#EEF3F4;--karte:#FFFFFF;--ink:#14303A;--leise:#5B7179;--linie:#D5E0E3;--s:#8A3FFC;--d:#00897B;--akzent:#2456A6;
+--rot:#C2362F;--rot2:#FBDEDB;--gelb:#FFE3A3;--auf:#FFFFFF;--titel:"Bricolage Grotesque",Inter,system-ui,sans-serif;--unten:env(safe-area-inset-bottom,0px)}
+/* Im Dunkelmodus sind die Farben hell, deshalb steht darauf dunkle Schrift (--auf). */
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0F1D22;--karte:#172A31;--ink:#E6F1F2;--leise:#93ABB2;--linie:#2A424A;--s:#B98CFF;--d:#3FD6C0;--akzent:#8DB4FF;
+--rot:#FF8A80;--rot2:#4A2523;--gelb:#5C4612;--auf:#0F1D22}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+html{background:var(--bg)}
+body{margin:0 auto;max-width:520px;background:var(--bg);color:var(--ink);font:400 15px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 24px}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+b{font-weight:600}
+:focus-visible{outline:2px solid var(--akzent);outline-offset:1px}
+h1{font:700 28px/1.1 var(--titel);margin:0}
+h2{font:600 19px/1.2 var(--titel);margin:0}
+p{margin:0}
+.leise{color:var(--leise);font-size:13px}
+.reihe{display:flex;align-items:center;gap:10px}.w{flex:1}
+.text{overflow-wrap:anywhere}
+.kopf{display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 0}.kopf h1{flex:1}
+.knopf{min-height:44px;padding:0 16px;border-radius:8px;background:var(--akzent);color:var(--auf);font-weight:600}
+.knopf.hell{background:var(--bg);color:var(--ink)}
+main>.kopf .knopf.hell,main>p .knopf.hell{background:var(--karte)}
+.knopf.rot{background:var(--rot2);color:var(--rot)}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;flex:none;color:var(--leise)}
+.icon svg,nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.karte{background:var(--karte);border-radius:12px;padding:14px;margin-bottom:12px;display:block}
+.karte>h2{margin-bottom:6px}
+.hinweis{background:var(--gelb);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.countdown{display:flex;align-items:center;gap:12px;background:var(--akzent);color:var(--auf);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.countdown b{font:700 19px/1.2 var(--titel);white-space:nowrap}
+.balken{height:6px;border-radius:3px;background:var(--linie);overflow:hidden}.balken i{display:block;height:100%;border-radius:3px;background:var(--akzent)}
+.balken.ueber i{background:var(--rot)}
+
+/* Kalender */
+.jahr{display:flex;align-items:center;flex:1;margin-left:-12px}
+.ferien{min-height:44px;padding:0 14px;border-radius:8px;background:var(--karte);font-weight:600}
+.ferien[aria-pressed=true]{background:var(--akzent);color:var(--auf)}
+.konten{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 -16px;padding:0 16px 12px;background:var(--bg)}
+.konto{text-align:left;border-radius:12px;padding:10px 14px 11px;background:var(--karte);font-size:13px;color:var(--leise)}
+.konto strong{color:var(--ink);font-weight:600;font-size:15px;display:block}
+.konto b{font:700 34px/1.05 var(--titel);margin-right:4px}
+.konto.s b{color:var(--s)}.konto.d b{color:var(--d)}
+.konto.s i{background:var(--s)}.konto.d i{background:var(--d)}
+.konto .balken{margin:5px 0 6px}.konto small{display:block;font-size:12px}
+.monate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.monat{background:var(--karte);border-radius:10px;padding:9px 7px 8px}
+.monat h3{font:600 15px/1.2 var(--titel);margin:0 0 4px 3px}
+.gitter{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.gitter i{font:400 10px/14px Inter,sans-serif;color:var(--leise);text-align:center}
+.tag{position:relative;height:28px;border-radius:4px;overflow:hidden;font-size:11px;font-variant-numeric:tabular-nums}
+.tag svg{position:absolute;inset:0;width:100%;height:100%}
+.tag span{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.tag.we{color:var(--leise)}
+.tag.f{background:var(--rot2);color:var(--rot);font-weight:700}
+.tag.hf{color:var(--rot);font-weight:700}
+.tag.ecke span{place-items:start;line-height:13px;padding:1px 0 0 3px}
+.tag.voll{color:var(--auf);font-weight:600}
+.tag.misch span{font-weight:600;text-shadow:0 0 2px var(--karte),0 0 2px var(--karte),0 0 3px var(--karte)}
+.tag.sf::before{content:"";position:absolute;inset:0;z-index:1;opacity:.45;background:repeating-linear-gradient(135deg,var(--leise) 0 1px,transparent 1px 5px)}
+.tag.reise::after{content:"";position:absolute;inset:0;z-index:2;border:2px solid var(--akzent);border-radius:4px}
+.tag.reise.idee::after{border-style:dashed}
+.tag.heute span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px;font-weight:700}
+.tag.start{background:var(--gelb);font-weight:700}
+.tag:focus-visible{outline-offset:-2px}
+#werkzeug{padding:8px 16px;display:grid;gap:6px;background:var(--karte);border-bottom:1px solid var(--linie)}
+#werkzeug:empty{display:none}
+#werkzeug p{background:var(--gelb);border-radius:8px;padding:6px 10px;font-size:13px;text-align:center}
+.zeile{display:flex;gap:8px}
+.wahl{display:flex;background:var(--bg);border-radius:8px;padding:3px;flex:3}
+.wahl.klein{flex:2.4}
+.wahl button{flex:auto;min-height:38px;padding:0 4px;border-radius:6px;font-size:13px;font-weight:600;color:var(--leise)}
+.wahl button[aria-pressed=true]{background:var(--akzent);color:var(--auf)}
+.wahl button.s[aria-pressed=true]{background:var(--s)}.wahl button.d[aria-pressed=true]{background:var(--d)}
+.wahl button.b[aria-pressed=true]{background:linear-gradient(90deg,var(--s) 50%,var(--d) 50%)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:var(--unten);background:var(--karte)}
+nav a{display:grid;justify-items:center;gap:2px;padding:8px 0 7px;font-size:12px;font-weight:600;color:var(--leise)}
+nav a[aria-current]{color:var(--akzent)}
+
+/* Reisen und Listen */
+.status{font-size:12px;font-weight:600;padding:3px 9px;border-radius:8px;white-space:nowrap;background:var(--bg);color:var(--leise)}
+.status.geplant{background:var(--gelb);color:var(--ink)}.status.gebucht{background:var(--akzent);color:var(--auf)}
+.punkt{display:flex;align-items:center;min-height:46px;border-bottom:1px solid var(--linie)}
+.punkt .haken{flex:1;display:flex;align-items:center;gap:12px;text-align:left;min-height:46px;padding:4px 0}
+.haken>b{white-space:nowrap}
+.kasten{width:22px;height:22px;border-radius:4px;border:2px solid var(--leise);flex:none;display:grid;place-items:center;color:transparent;font-size:14px}
+.an .kasten{background:var(--akzent);border-color:var(--akzent);color:var(--auf)}.an .text{color:var(--leise);text-decoration:line-through}
+.x{width:44px;height:44px;margin-right:-12px;color:var(--leise);font-size:20px;flex:none}
+.plus{min-height:44px;font-weight:600;color:var(--akzent);display:inline-flex;align-items:center}
+.karte>.plus:last-child{margin-bottom:-8px}
+.budget{display:grid;grid-template-columns:1fr auto;gap:5px 10px;padding:7px 0;font-variant-numeric:tabular-nums}
+.budget .balken{grid-column:1/-1}
+.links a{flex:1;color:var(--akzent);font-weight:600;min-height:46px;display:flex;align-items:center;overflow-wrap:anywhere}
+.sterne{display:flex;align-items:center}.sterne span{width:60px;font-weight:600}
+.sterne button{width:40px;height:40px;font-size:24px;line-height:1;color:var(--linie)}
+.sterne.s span,.sterne.s .an{color:var(--s)}.sterne.d span,.sterne.d .an{color:var(--d)}
+.leer{padding:36px 10px;text-align:center;color:var(--leise)}
+.abstand{margin:20px 0 10px}
+
+/* Eingabeblatt */
+#blatt{position:fixed;inset:0;background:rgba(10,24,29,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+#blatt form{background:var(--karte);width:100%;max-width:520px;max-height:92%;overflow-y:auto;border-radius:12px 12px 0 0;padding:18px 16px calc(18px + var(--unten));display:grid;gap:12px}
+#blatt .hinweis{margin:0}
+label{display:grid;gap:4px;font-size:13px;font-weight:600}
+input,select{font-weight:400;font-size:16px;width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--linie);border-radius:8px;background:var(--bg);appearance:none;-webkit-appearance:none}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fehler{color:var(--rot);font-weight:600}.fehler:empty{display:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(186px + var(--unten));background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;min-height:46px;width:max-content;max-width:92%;z-index:10}
+#toast.tief{bottom:calc(72px + var(--unten))}
+#toast button{min-height:40px;padding:0 10px;font-weight:600;text-decoration:underline}
+.anmeldung{padding-top:16vh;display:grid;gap:14px}.anmeldung input{background:var(--karte)}
+@media(max-width:350px){main{padding-inline:10px}.konten{margin-inline:-10px;padding-inline:10px}.monate{gap:8px 6px}.monat{padding-inline:4px}.konto{padding-inline:10px}#werkzeug{padding-inline:8px}.wahl button{font-size:12px;padding:0 2px}.ferien{padding:0 8px}.jahr .icon{width:36px}}
+.jahr h1{flex:none}
+@media(max-width:350px){.konto b{font-size:28px}.konto{font-size:12px}}
